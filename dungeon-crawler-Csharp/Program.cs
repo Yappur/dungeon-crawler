@@ -1,23 +1,23 @@
-﻿Console.ForegroundColor = ConsoleColor.DarkGreen;
+﻿// Instanciacion de objetos - Asi se crea
+
+Jugador jugador = new Jugador();
+// jugador.AsignarId(1);
+// Molde o clase de mi objeto, de acá salen todos
+
+Console.ForegroundColor = ConsoleColor.DarkGreen;
 
 Console.WriteLine("==============================");
 Console.WriteLine("Bienvenido A Dungeon Crawler");
 Console.WriteLine("==============================");
-
-// estadisticas
-int vida = 100;
-int ataque = 10;
-int defensa = 5;
-int oro = 0;
-
 Console.WriteLine("Tu personaje arranca con: ");
-Console.WriteLine($"* Vida: {vida} ");
-Console.WriteLine($"* Ataque: {ataque}");
-Console.WriteLine($"* defensa: {defensa}") ;
-Console.WriteLine($"* Oro: {oro}");
+Console.WriteLine($"* ID: {jugador.IdJugador} ");
+Console.WriteLine($"* Vida: {jugador.vida} ");
+Console.WriteLine($"* Ataque: {jugador.ataque}");
+Console.WriteLine($"* defensa: {jugador.defensa}");
+Console.WriteLine($"* Oro: {jugador.oro}");
 
 // Lista de enemigos
-List<string> enemigos = new List<string>{ "Gobling", "Minotauro", "Esqueleto" };
+List<string> enemigos = new List<string> { "Gobling", "Minotauro", "Esqueleto" };
 
 void ListaEnemigos()
 {
@@ -55,12 +55,13 @@ do
 
     int opcion = int.Parse(Console.ReadLine());
 
+
     switch (opcion)
     {
         case 1:
             Console.Clear();
             Console.WriteLine($"Mataste al Enemigo {enemigos[0]}");
-            Console.Beep(440, 300);
+            // Console.Beep(440, 300);
             enemigos.Remove(enemigos[0]);
             ListaEnemigos();
             break;
@@ -68,7 +69,7 @@ do
         case 2:
             Console.Clear();
             Console.WriteLine($"Escapaste de {enemigos[0]}!!");
-            Console.Beep(494, 300);
+            // Console.Beep(494, 300);
             enemigos.Remove(enemigos[0]);
             break;
         default:
@@ -86,3 +87,33 @@ Console.WriteLine("Felicidades Terminaste la Dungeon 1");
 // Console.Clear() Limpia toda la consola
 
 // Console.ForegroundColor = ConsoleColor.DarkGreen; // Permite darle colores a los textos
+public class Jugador
+{
+    // prueba con private
+    // Get me permite recuperar el valor de la propiedad privada
+    private int _idJugador { get; set; }
+    public int IdJugador
+    {
+        get { return _idJugador; }
+        set { _idJugador = value; }
+    }
+
+    public int vida = 120;
+    public int ataque = 10;
+    public int defensa = 5;
+    public int oro = 0;
+
+
+    // Metodos
+    public void AsignarID(int id)
+    {
+        _idJugador = id;
+    }
+}
+
+public class Enemigo
+{
+    public int vida = 50;
+    public int ataque = 5;
+    public int defensa = 2;
+}
